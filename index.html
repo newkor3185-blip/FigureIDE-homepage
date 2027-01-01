@@ -2,87 +2,126 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f0">
-  <meta name="description" content="FigureIDE 공식 홈페이지 — R 분석과 편집 가능한 벡터 그래픽을 한곳에서 다루는 과학 그림 편집기.">
-  <title>FigureIDE — 연구 그림을 만들고 다듬는 작업 공간</title>
-  <meta property="og:title" content="FigureIDE — 연구 그림 편집기">
-  <meta property="og:description" content="R 분석과 벡터 그림 편집을 한 작업 공간에서.">
-  <style>
-    :root{--ink:#172321;--muted:#53615d;--paper:#f6f5f0;--card:#fffefa;--green:#b4f27b;--line:#d9ddd5;--dark:#14211e}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{padding:22px 0;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.04em}.brand img{width:38px;height:38px;object-fit:contain}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:.92rem}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--ink)}
-    .hero{padding:84px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#536d55}.hero h1{font-size:clamp(2.8rem,6vw,5.25rem);line-height:.98;letter-spacing:-.065em;margin:18px 0 22px;max-width:700px}.hero p{font-size:1.15rem;color:var(--muted);max-width:580px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:8px;text-decoration:none;font-weight:750;border:1px solid var(--ink);background:var(--ink);color:white}.button:hover{transform:translateY(-1px)}.button.light{background:transparent;color:var(--ink)}.hero-art{background:#e8eddf;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 54px #20382a16}.hero-art img{display:block;width:100%;border-radius:10px}.hero-art figcaption{padding:10px 3px 0;color:var(--muted);font-size:.82rem}
-    section{padding:64px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.section-head h2{font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.05em;line-height:1.1;margin:8px 0}.section-head p{color:var(--muted);max-width:480px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.card .num{font-size:.8rem;color:#66786d;font-weight:800;letter-spacing:.1em}.card h3{font-size:1.1rem;margin:18px 0 7px}.card p{margin:0;color:var(--muted);font-size:.94rem}
-    .dark{background:var(--dark);color:#f4f6ee}.dark .section-head p,.dark .card p{color:#b7c1ba}.dark .eyebrow{color:var(--green)}.dark .card{background:#1c2c28;border-color:#34433e}.dark .card .num{color:var(--green)}
-    .demo{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}.video{border-radius:14px;overflow:hidden;background:#26322e;box-shadow:0 18px 54px #20382a22}.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.demo-copy h2{font-size:2.3rem;line-height:1.08;letter-spacing:-.05em;margin:12px 0}.demo-copy p{color:#b7c1ba}.demo-copy a{color:var(--green)}
-    .downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.download{display:flex;flex-direction:column;min-height:255px}.download h3{margin:10px 0 2px}.status{display:inline-flex;width:max-content;border-radius:999px;background:#e9eee5;padding:4px 9px;font-size:.75rem;font-weight:800;color:#435a46}.download p{color:var(--muted);font-size:.91rem;flex:1}.download .button{margin-top:12px;font-size:.88rem;padding:10px 13px}.button.disabled{background:#e9ece6;color:#59645d;border-color:#d9ddd5;cursor:not-allowed}.notice{margin-top:16px;border-left:3px solid #829a77;padding:10px 14px;color:var(--muted);font-size:.9rem;background:#eef0e9}
-    .screen{display:grid;grid-template-columns:1fr 1fr;gap:14px}.screen figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.screen img{display:block;width:100%;height:auto}.screen figcaption{padding:12px 14px;color:var(--muted);font-size:.86rem}
-    .cta{padding:28px;background:var(--green);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta h2{font-size:1.8rem;letter-spacing:-.04em;margin:0}.cta p{margin:5px 0 0;color:#384737}.cta .button{background:var(--ink)}
-    footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footlinks{display:flex;gap:18px}.foot a{color:var(--ink)}
-    @media(max-width:780px){.hero,.demo{grid-template-columns:1fr}.hero{padding:58px 0 40px;gap:30px}.grid,.downloads{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.screen{grid-template-columns:1fr}.navlinks{gap:12px;font-size:.82rem}.cta{align-items:flex-start;flex-direction:column}}
-    @media(max-width:460px){.wrap{width:min(100% - 28px,1120px)}.navlinks a:nth-child(2){display:none}.hero h1{font-size:2.8rem}}
-  .lang-switch{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;font:inherit;font-size:.84rem}.lang-switch:hover{background:var(--green)}
-@media(max-width:780px){.nav{flex-wrap:wrap}.navlinks{order:3;flex-basis:100%;justify-content:space-between}.lang-switch{margin-left:auto}}</style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FigureIDE · R 그래프에서 논문 그림까지</title>
+  <meta name="description" content="R과 ggplot2로 분석하고 논문용 그림을 편집하세요. FigureIDE 데모, 예제 코드, Windows, macOS, Linux 다운로드.">
+  <meta property="og:title" content="FigureIDE · From R plots to editable figures">
+  <meta property="og:image" content="https://newkor3185-blip.github.io/FigureIDE-homepage/media/poster.png">
+  <link rel="icon" href="media/figureide.ico">
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="FigureIDE 홈"><img src="https://raw.githubusercontent.com/newkor3185-blip/FigureIDE/main/assets/app-icon/figureide-logo.png" alt=""><span>FigureIDE</span></a>
-      <nav class="navlinks" aria-label="주요 메뉴"><a href="#features">기능</a><a href="#workflow">사용 흐름</a><a href="#download">다운로드</a><a href="https://github.com/newkor3185-blip/FigureIDE">GitHub ↗</a></nav><button class="lang-switch" id="language-toggle" type="button" aria-label="Switch to English" lang="en">EN</button>
-    </div>
-  </header>
-  <main>
-    <div class="wrap hero">
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="media/figureide.ico" width="36" height="36" alt="">FigureIDE</a>
+    <nav>
+      <a href="#features"><span lang="ko">기능</span><span lang="en">Features</span></a>
+      <a href="#workflow"><span lang="ko">데모</span><span lang="en">Demo</span></a>
+      <a href="#download"><span lang="ko">다운로드</span><span lang="en">Download</span></a>
+      <a href="https://github.com/newkor3185-blip/FigureIDE">GitHub ↗</a>
+    </nav>
+    <button type="button" id="language" hidden>English</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap split">
       <div>
-        <div class="eyebrow">Scientific figures, in one workspace</div>
-        <h1>분석에서<br>그림 완성까지.</h1>
-        <p>FigureIDE는 R 분석과 편집 가능한 벡터 그림을 한 작업 공간에 모읍니다. 그래프를 다듬고, 패널을 구성하고, 논문용 SVG와 PDF로 내보내세요.</p>
-        <div class="actions"><a class="button" href="#download">다운로드 안내 보기 ↓</a><a class="button light" href="https://youtu.be/ay1fmnCTgsg">데모 영상 보기 ↗</a></div>
+        <a class="label" href="https://github.com/newkor3185-blip/FigureIDE/releases/tag/figureide-v0.3.2">FigureIDE &nbsp; / &nbsp; v0.3.2 ↗</a>
+        <h1><span lang="ko">R 그래프에서<br><em>논문 그림까지</em></span><span lang="en">From R plots to<br><em>one figure.</em></span></h1>
+        <p><span lang="ko">ggplot2 그래프를 한 화면에 배치하고 축과 글꼴을 맞추세요. R 코드를 다시 실행해도 패널은 제자리에 남습니다.</span><span lang="en">Arrange ggplots on a canvas, align axes and match fonts. Run your R code again and the plots update in place.</span></p>
+        <div class="actions">
+          <a class="primary" href="#download"><span lang="ko">무료 다운로드</span><span lang="en">Download free</span> ↓</a>
+          <a class="secondary" href="#workflow">▶ &nbsp;<span lang="ko">데모 보기</span><span lang="en">Watch demo</span> · 33s</a>
+        </div>
       </div>
-      <figure class="hero-art"><img src="https://raw.githubusercontent.com/newkor3185-blip/FigureIDE/main/docs/images/figureide/figureIDE_workspace.png" alt="R 스크립트, 과학 그림 캔버스, Plot Registry를 함께 보여주는 FigureIDE 화면"><figcaption>R 코드, 그래프와 벡터 편집 도구를 한 화면에서</figcaption></figure>
+      <a class="preview" href="media/pulse-workspace.png">
+        <img src="media/pulse-workspace.png" alt="FigureIDE · Pulse.R → A, B, C, D" width="2880" height="1800">
+      </a>
     </div>
-    <section id="features" class="dark">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">One connected workflow</div><h2>연구 그림에 필요한 도구를<br>한곳에 모았습니다.</h2></div><p>R 기반 분석과 벡터 편집을 오가며 생기는 번거로움을 줄이고, 그림과 프로젝트를 함께 정리합니다.</p></div>
-        <div class="grid">
-          <article class="card"><div class="num">01 / ANALYZE</div><h3>R 스크립트와 콘솔</h3><p>스크립트를 편집하고 실행해 결과와 R 작업 환경을 확인합니다.</p></article>
-          <article class="card"><div class="num">02 / REFINE</div><h3>연결된 그래프 편집</h3><p>ggplot 그래프를 관리하고 크기와 스타일을 조정합니다. 필요할 때 R에서 다시 그릴 수 있습니다.</p></article>
-          <article class="card"><div class="num">03 / COMPOSE</div><h3>벡터 그림 구성</h3><p>주석을 더하고 패널을 배치한 뒤, 편집 가능한 FigureIDE 파일과 SVG/PDF로 저장합니다.</p></article>
-        </div>
+  </section>
+
+  <section class="wrap steps" id="features">
+    <article>
+      <small>01 &nbsp; / &nbsp; R</small>
+      <h2><span lang="ko">코드 실행</span><span lang="en">Run your analysis</span></h2>
+      <p><span lang="ko">Source에서 Ctrl+Enter로 선택한 코드를 실행하세요. Environment에서 데이터를 열고 Plots에서 그래프를 확인할 수 있습니다.</span><span lang="en">Run a selection with Ctrl+Enter in Source. Inspect data in Environment and review the output in Plots.</span></p>
+    </article>
+    <article>
+      <small>02 &nbsp; / &nbsp; GRAPH</small>
+      <h2><span lang="ko">패널 정렬</span><span lang="en">Align panels</span></h2>
+      <p><span lang="ko">Arrange로 패널을 격자에 배치하세요. Style all에서 여러 패널의 축 위치, 글꼴, 패널 번호를 한 번에 맞출 수 있습니다.</span><span lang="en">Place panels on a grid with Arrange. Use Style all to match axis offsets, typography and panel labels across the figure.</span></p>
+    </article>
+    <article>
+      <small>03 &nbsp; / &nbsp; SVG + PDF</small>
+      <h2><span lang="ko">주석과 내보내기</span><span lang="en">Annotate and export</span></h2>
+      <p><span lang="ko">캔버스에서 화살표와 설명을 추가하세요. 편집할 원본을 저장한 뒤 투고용 그림을 SVG 또는 PDF로 내보내세요.</span><span lang="en">Add arrows and text on the canvas. Save the editable project, then export an SVG or PDF for submission.</span></p>
+    </article>
+  </section>
+
+  <section id="workflow">
+    <div class="wrap demo">
+      <div>
+        <small>PULSE.R &nbsp; / &nbsp; 00:33</small>
+        <h2><span lang="ko">그래프 네 개를<br>그림 하나로</span><span lang="en">Four plots.<br>One figure.</span></h2>
+        <p><span lang="ko">예제에는 가상 데이터가 들어 있습니다. Pulse.R에서 <code>minute - 12</code>를 <code>minute - 18</code>로 바꾸고 Source all을 눌러 보세요. 신호의 정점이 6분 이동합니다.</span><span lang="en">Try the synthetic example. Change <code>minute - 12</code> to <code>minute - 18</code> in Pulse.R and run Source all. Watch the peak shift by six minutes.</span></p>
+        <a class="primary" href="media/Pulse.R" download>Pulse.R <span lang="ko">받기</span><span lang="en">download</span> ↓</a>
       </div>
-    </section>
-    <section id="workflow">
-      <div class="wrap demo">
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ay1fmnCTgsg?rel=0" title="FigureIDE R 그래프 편집 및 내보내기 데모" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-        <div class="demo-copy"><div class="eyebrow">See it in action</div><h2>R 그래프가<br>논문 그림이 되는 과정.</h2><p>R과 ggplot2로 만든 시각화를 가져와 FigureIDE에서 편집하고 내보내는 흐름을 영상으로 확인하세요.</p><a href="https://youtu.be/ay1fmnCTgsg">YouTube에서 데모 보기 ↗</a></div>
-      </div>
-    </section>
-    <section>
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">Inside FigureIDE</div><h2>코드와 캔버스를 오가며 작업</h2></div><p>프로젝트 안에 스크립트와 편집 가능한 그림을 함께 보관할 수 있습니다.</p></div>
-        <div class="screen">
-          <figure><img src="https://raw.githubusercontent.com/newkor3185-blip/FigureIDE/main/docs/images/figureide/figureIDE-R-script.png" alt="FigureIDE R 스크립트 편집기와 Environment 패널"><figcaption>스크립트를 실행하고 R 작업 환경을 확인합니다.</figcaption></figure>
-          <figure><img src="https://raw.githubusercontent.com/newkor3185-blip/FigureIDE/main/docs/images/figureide/figureIDE-Graph-inspector.png" alt="FigureIDE Graph Inspector의 그래프 조정 패널"><figcaption>선택한 그래프의 설정을 살펴보고 조정합니다.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-    <section id="download">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">Download & try</div><h2>운영체제별 다운로드</h2></div><p>현재 개발·검증 단계에 맞춰 배포 경로와 알려진 제한을 안내합니다.</p></div>
-        <div class="downloads">
-          <article class="card download"><span class="status">v0.2.0 공개 베타</span><h3>Windows · x64</h3><p>FigureIDE v0.2.0-beta.1 Windows x64 ZIP입니다. 압축을 푼 뒤 FigureIDE.exe를 실행하세요. R 기능에는 R을 별도 설치해야 합니다.</p><a class="button" href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.2.0-beta.1/FigureIDE-v0.2.0-beta.1-Windows-x64.zip" download>Windows x64 다운로드 · ZIP ↓</a></article>
-          <article class="card download"><span class="status">v0.2.0 공개 베타</span><h3>macOS · Apple Silicon / Intel</h3><p>Apple Silicon과 Intel용 ZIP입니다. 압축을 푼 뒤 FigureIDE.app을 Applications로 옮겨 실행하세요. 두 앱은 Developer ID 서명과 공증이 되어 있지 않아 macOS Gatekeeper가 실행을 차단할 수 있습니다.</p><a class="button" href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.2.0-beta.1/FigureIDE-v0.2.0-beta.1-macOS-AppleSilicon.zip" download>Apple Silicon 다운로드 · ZIP ↓</a><a class="button light" href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.2.0-beta.1/FigureIDE-v0.2.0-beta.1-macOS-Intel.zip" download>Intel 다운로드 · ZIP ↓</a></article>
-          <article class="card download"><span class="status">v0.2.0 공개 베타 · 실험적</span><h3>Linux · x86_64</h3><p>FigureIDE v0.2.0-beta.1 tar.gz입니다. 압축을 풀고 추출한 폴더에서 <code>./FigureIDE</code> 실행하세요. 배포판에 따라 그래픽, 폰트, 데스크톱 라이브러리가 추가로 필요할 수 있습니다. <a href="https://github.com/newkor3185-blip/FigureIDE/releases/tag/figureide-v0.2.0-beta.1">릴리스 설치 안내 ↗</a></p><a class="button" href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.2.0-beta.1/FigureIDE-v0.2.0-beta.1-Linux-x86_64.tar.gz" download>Linux x86_64 다운로드 · tar.gz ↓</a></article>
-        </div>
-        <div class="notice"><strong>R은 별도 설치 항목입니다.</strong> 벡터 편집, .fide 저장, 일반 SVG/PDF 내보내기는 R 없이도 사용할 수 있습니다. R 스크립트 실행과 연결 그래프 새로고침에는 R과 필요한 R 패키지가 필요합니다. macOS 앱은 Developer ID 서명 및 공증이 되어 있지 않으며, Linux 빌드는 실험적입니다.</div>
-      </div>
-    </section>
-    <section>
-      <div class="wrap cta"><div><h2>소스 코드와 개발 현황</h2><p>기능, 빌드 안내, 알려진 제한과 변경 내역을 확인하세요.</p></div><a class="button" href="https://github.com/newkor3185-blip/FigureIDE">GitHub 저장소 열기 ↗</a></div>
-    </section>
-  </main>
-  <footer><div class="wrap foot"><span>© FigureIDE · 오픈소스 연구 도구</span><div class="footlinks"><a href="https://github.com/newkor3185-blip/FigureIDE/issues">버그 제보</a><a href="https://github.com/newkor3185-blip/FigureIDE/blob/main/NOTICE">저작권·고지</a><a href="https://github.com/newkor3185-blip/FigureIDE/blob/main/LICENSE-MIT">라이선스</a></div></div></footer><script>(()=>{const koToEn={"주요 메뉴":"Main navigation","기능":"Features","사용 흐름":"How it works","다운로드":"Download","분석에서":"From analysis","그림 완성까지.":"to finished figures.","FigureIDE는 R 분석과 편집 가능한 벡터 그림을 한 작업 공간에 모읍니다. 그래프를 다듬고, 패널을 구성하고, 논문용 SVG와 PDF로 내보내세요.":"FigureIDE brings R analysis and editable vector graphics into one workspace. Refine plots, arrange panels, and export publication-ready SVG and PDF files.","다운로드 안내 보기 ↓":"Explore downloads ↓","데모 영상 보기 ↗":"Watch the demo ↗","R 코드, 그래프와 벡터 편집 도구를 한 화면에서":"R code, plots, and vector editing tools in one workspace","연구 그림에 필요한 도구를":"Everything you need for","한곳에 모았습니다.":"research figures.","R 기반 분석과 벡터 편집을 오가며 생기는 번거로움을 줄이고, 그림과 프로젝트를 함께 정리합니다.":"Keep R-based analysis and vector editing together, and organize your figures alongside your projects.","R 스크립트와 콘솔":"R scripts and console","스크립트를 편집하고 실행해 결과와 R 작업 환경을 확인합니다.":"Edit and run scripts, then inspect the results and your R environment.","연결된 그래프 편집":"Connected plot editing","ggplot 그래프를 관리하고 크기와 스타일을 조정합니다. 필요할 때 R에서 다시 그릴 수 있습니다.":"Manage ggplot charts and adjust their size and style. Recreate them in R whenever needed.","벡터 그림 구성":"Compose vector figures","주석을 더하고 패널을 배치한 뒤, 편집 가능한 FigureIDE 파일과 SVG/PDF로 저장합니다.":"Add annotations, arrange panels, and save editable FigureIDE files or export SVG/PDF.","R 그래프가":"From R plot","논문 그림이 되는 과정.":"to publication figure.","R과 ggplot2로 만든 시각화를 가져와 FigureIDE에서 편집하고 내보내는 흐름을 영상으로 확인하세요.":"See how to bring visualizations made with R and ggplot2 into FigureIDE, edit them, and export the finished figure.","YouTube에서 데모 보기 ↗":"Watch the demo on YouTube ↗","코드와 캔버스를 오가며 작업":"Move between code and canvas","프로젝트 안에 스크립트와 편집 가능한 그림을 함께 보관할 수 있습니다.":"Keep scripts and editable figures together in your project.","스크립트를 실행하고 R 작업 환경을 확인합니다.":"Run scripts and inspect your R environment.","선택한 그래프의 설정을 살펴보고 조정합니다.":"Review and adjust the selected plot's settings.","운영체제별 다운로드":"Downloads by operating system","현재 개발·검증 단계에 맞춰 배포 경로와 알려진 제한을 안내합니다.":"Find downloads and known limitations for the current development stage.","v0.2.0 공개 베타":"Public beta · Pre-release","FigureIDE v0.2.0-beta.1 Windows x64 ZIP입니다. 압축을 푼 뒤 FigureIDE.exe를 실행하세요. R 기능에는 R을 별도 설치해야 합니다.":"FigureIDE v0.1.0-beta.1 ZIP. Extract it and run FigureIDE.exe. Install R separately to use R features.","Windows x64 다운로드 · ZIP ↓":"Download Windows x64 ZIP · 49.1 MB ↓","v0.2.0 공개 베타":"Direct download coming soon","Apple Silicon과 Intel용 ZIP입니다. 압축을 푼 뒤 FigureIDE.app을 Applications로 옮겨 실행하세요. 두 앱은 Developer ID 서명과 공증이 되어 있지 않아 macOS Gatekeeper가 실행을 차단할 수 있습니다.":"The current public beta does not include a macOS ZIP. This button will be enabled when a stable release is available.","macOS 다운로드 준비 중":"macOS download coming soon","FigureIDE v0.2.0-beta.1 tar.gz입니다. 압축을 풀고 추출한 폴더에서 <code>./FigureIDE</code> 실행하세요. 배포판에 따라 그래픽, 폰트, 데스크톱 라이브러리가 추가로 필요할 수 있습니다. <a href="https://github.com/newkor3185-blip/FigureIDE/releases/tag/figureide-v0.2.0-beta.1">릴리스 설치 안내 ↗</a>":"Experimental Linux builds are not yet available as public release ZIPs. This button will be enabled when a public download is ready.","Linux 다운로드 준비 중":"Linux download coming soon","R은 별도 설치 항목입니다.":"R is installed separately.","벡터 편집, .fide 저장, 일반 SVG/PDF 내보내기는 R 없이도 사용할 수 있습니다. R 스크립트 실행과 연결 그래프 새로고침에는 R과 필요한 R 패키지가 필요합니다. macOS 앱은 Developer ID 서명 및 공증이 되어 있지 않으며, Linux 빌드는 실험적입니다.":"Vector editing, .fide files, and standard SVG/PDF export work without R. Running R scripts and refreshing linked plots require R and the necessary R packages. The current direct download is the Windows x64 public beta. macOS and Linux ZIPs are still in preparation.","소스 코드와 개발 현황":"Source code and development","기능, 빌드 안내, 알려진 제한과 변경 내역을 확인하세요.":"Explore features, build instructions, known limitations, and release notes.","GitHub 저장소 열기 ↗":"Open the GitHub repository ↗","© FigureIDE · 오픈소스 연구 도구":"© FigureIDE · Open-source research tool","버그 제보":"Report an issue","저작권·고지":"Notices","라이선스":"License"};Object.assign(koToEn,{"v0.2.0 공개 베타":"v0.2.0 Public beta","FigureIDE v0.2.0-beta.1 Windows x64 ZIP입니다. 압축을 푼 뒤 FigureIDE.exe를 실행하세요. R 기능에는 R을 별도 설치해야 합니다.":"FigureIDE v0.2.0-beta.1 Windows x64 ZIP. Extract it and run FigureIDE.exe. Install R separately for R features.","Windows x64 다운로드 · ZIP ↓":"Download Windows x64 · ZIP ↓","Apple Silicon과 Intel용 ZIP입니다. 압축을 푼 뒤 FigureIDE.app을 Applications로 옮겨 실행하세요. 두 앱은 Developer ID 서명과 공증이 되어 있지 않아 macOS Gatekeeper가 실행을 차단할 수 있습니다.":"ZIPs for Apple Silicon and Intel. Extract the app, move FigureIDE.app to Applications, then open it. These apps are not Developer ID signed or notarized, so macOS Gatekeeper may block them.","Apple Silicon 다운로드 · ZIP ↓":"Download Apple Silicon · ZIP ↓","Intel 다운로드 · ZIP ↓":"Download Intel · ZIP ↓","v0.2.0 공개 베타 · 실험적":"v0.2.0 Public beta · Experimental","FigureIDE v0.2.0-beta.1 tar.gz입니다. 압축을 풀고 추출한 폴더에서":"FigureIDE v0.2.0-beta.1 tar.gz. Extract it, then run","실행하세요. 배포판에 따라 그래픽, 폰트, 데스크톱 라이브러리가 추가로 필요할 수 있습니다.":"in the extracted folder. Your Linux distribution may require additional graphics, font, or desktop libraries.","릴리스 설치 안내 ↗":"Release installation notes ↗","Linux x86_64 다운로드 · tar.gz ↓":"Download Linux x86_64 · tar.gz ↓","macOS 앱은 Developer ID 서명 및 공증이 되어 있지 않으며, Linux 빌드는 실험적입니다.":"macOS apps are not Developer ID signed or notarized, and the Linux build is experimental."});const enToKo=Object.fromEntries(Object.entries(koToEn).map(([k,v])=>[v,k]));const button=document.getElementById('language-toggle');function setLang(lang){const map=lang==='en'?koToEn:enToKo;const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walk.nextNode()){const raw=node.nodeValue.trim();if(map[raw])node.nodeValue=node.nodeValue.replace(raw,map[raw]);}document.documentElement.lang=lang;document.title=lang==='en'?'FigureIDE — Workspace for research figures':'FigureIDE — 연구 그림을 만들고 다듬는 작업 공간';document.querySelector('.navlinks').setAttribute('aria-label',lang==='en'?'Main navigation':'주요 메뉴');button.textContent=lang==='en'?'한국어':'EN';button.lang=lang==='en'?'ko':'en';button.setAttribute('aria-label',lang==='en'?'한국어로 변경':'Switch to English');try{localStorage.setItem('figureide-language',lang)}catch(e){}const frame=document.querySelector('.video iframe');if(frame)frame.title=lang==='en'?'FigureIDE demo: editing and exporting R plots':'FigureIDE R 그래프 편집 및 내보내기 데모';}let initial='ko';try{initial=localStorage.getItem('figureide-language')||'ko'}catch(e){}setLang(initial==='en'?'en':'ko');button.addEventListener('click',()=>setLang(document.documentElement.lang==='ko'?'en':'ko'));})();</script>
+      <figure>
+        <video controls playsinline preload="metadata" poster="media/poster.png" src="media/four-plots.mp4" aria-label="FigureIDE · Pulse.R"></video>
+        <figcaption>
+          <a href="media/four-plots.mp4" download><span lang="ko">무음 영상</span><span lang="en">Silent demo</span> · MP4 ↓</a>
+          <a href="https://youtu.be/ay1fmnCTgsg"><span lang="ko">사용법</span><span lang="en">Walkthrough</span> · YouTube ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="download" class="wrap install">
+    <small>DESKTOP &nbsp; / &nbsp; v0.3.2</small>
+    <h2>FigureIDE <span lang="ko">다운로드</span><span lang="en">downloads</span></h2>
+    <p><span lang="ko">벡터 편집과 내보내기는 R 없이도 가능합니다. 예제를 실행하려면 <a href="https://cran.r-project.org/">R</a>을 설치하고 아래 명령을 R에서 한 번 실행하세요.</span><span lang="en">Vector editing and export work without R. To run the demo, install <a href="https://cran.r-project.org/">R</a> and run this command once in R.</span></p>
+    <pre><code>install.packages(c("ggplot2", "svglite", "systemfonts"), repos = "https://cloud.r-project.org")</code></pre>
+    <ul>
+      <li><a href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.3.2/FigureIDE-v0.3.2-Windows-x64.zip"><b>Windows · x64</b><div><span lang="ko">압축을 풀고 FigureIDE.exe 실행</span><span lang="en">Extract and run FigureIDE.exe</span></div><strong>ZIP ↓</strong></a></li>
+      <li><a href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.3.2/FigureIDE-v0.3.2-macOS-AppleSilicon.zip"><b>macOS · Apple Silicon</b><div><span lang="ko">응용 프로그램으로 이동 · Apple 공증 없음</span><span lang="en">Move to Applications · not notarized</span></div><strong>ZIP ↓</strong></a></li>
+      <li><a href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.3.2/FigureIDE-v0.3.2-macOS-Intel.zip"><b>macOS · Intel</b><div><span lang="ko">응용 프로그램으로 이동 · Apple 공증 없음</span><span lang="en">Move to Applications · not notarized</span></div><strong>ZIP ↓</strong></a></li>
+      <li><a href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.3.2/FigureIDE-v0.3.2-Linux-x86_64.tar.gz"><b>Linux · x86_64</b><div><span lang="ko">압축을 풀고 ./FigureIDE 실행 · 실험적 지원</span><span lang="en">Extract and run ./FigureIDE · experimental</span></div><strong>tar.gz ↓</strong></a></li>
+    </ul>
+    <p><b>Windows v0.3.0 <span lang="ko">이하에서 업데이트</span><span lang="en">or earlier</span></b><br>
+    <span lang="ko">작업과 R 객체를 저장하고 앱을 종료하세요. ZIP을 쓰기 가능한 새 폴더에 직접 풀고 기존 프로젝트가 열리는지 확인하세요.</span><span lang="en">Save your work and R objects, then quit the app. Manually extract the ZIP into a new writable folder and verify your projects before removing the previous installation.</span></p>
+    <div class="links">
+      <a href="https://github.com/newkor3185-blip/FigureIDE/releases"><span lang="ko">릴리즈 노트</span><span lang="en">Release notes</span> ↗</a>
+      <a href="https://github.com/newkor3185-blip/FigureIDE/releases/download/figureide-v0.3.2/SHA256SUMS">SHA256SUMS ↓</a>
+      <a href="https://github.com/newkor3185-blip/FigureIDE#install"><span lang="ko">설치 안내</span><span lang="en">Installation</span> ↗</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap bar">
+    <b>FigureIDE</b>
+    <a href="https://github.com/newkor3185-blip/FigureIDE/issues"><span lang="ko">문제 신고</span><span lang="en">Report an issue</span></a>
+    <a href="https://github.com/newkor3185-blip/FigureIDE/blob/main/NOTICE"><span lang="ko">저작권 안내</span><span lang="en">Notices</span></a>
+    <a href="https://github.com/newkor3185-blip/FigureIDE-homepage/blob/main/ASSETS.md"><span lang="ko">자료 출처</span><span lang="en">Credits</span></a>
+  </div>
+</footer>
+<script>
+  const toggle = document.getElementById('language');
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'FigureIDE · From R plots to editable figures' : 'FigureIDE · R 그래프에서 논문 그림까지';
+    toggle.lang = lang === 'en' ? 'ko' : 'en';
+    toggle.textContent = lang === 'en' ? '한국어' : 'English';
+    toggle.hidden = false;
+  }
+  toggle.onclick = () => {
+    const lang = toggle.lang;
+    setLanguage(lang);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  };
+  setLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko');
+</script>
 </body>
 </html>
