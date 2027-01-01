@@ -1,8 +1,8 @@
 """Validate the static site without downloading the application packages."""
-import json
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.request import urlopen
+
 
 
 class Page(HTMLParser):
@@ -10,8 +10,16 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = set()
+        self.release = Counter()
+        self.labels = 0
 
     def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if "data-release" in values:
+            assert values["href"] == "https://github.com/newkor3185-blip/FigureIDE/releases/latest"
+            self.release[values["data-release"]] += 1
+        if "data-version" in values:
+            self.labels += 1
         for key, value in attrs:
             if key == "id":
                 assert value not in self.ids, f"Duplicate ID {value}"
@@ -31,12 +39,7 @@ for link in page.links:
     elif not link.startswith("https://"):
         assert Path(link).is_file() and Path(link).stat().st_size, link
 
-repo = "newkor3185-blip/FigureIDE"
-downloads = {url for url in page.links if url.startswith(f"https://github.com/{repo}/releases/download/")}
-assert len(downloads) >= 5
-tags = {url.split("/")[-2] for url in downloads}
-assert len(tags) == 1, tags
-with urlopen(f"https://api.github.com/repos/{repo}/releases/tags/{tags.pop()}", timeout=30) as response:
-    assets = {a["browser_download_url"] for a in json.load(response)["assets"]}
-assert not downloads - assets, downloads - assets
-print(f"Checked {len(page.links)} links including {len(downloads)} release downloads.")
+assert page.release == Counter(notes=2, windows=1, silicon=1, intel=1, linux=1, checksums=1)
+assert page.labels == 2
+assert Path("release.mjs").is_file()
+print("Checked page links and latest-release fallbacks.")
